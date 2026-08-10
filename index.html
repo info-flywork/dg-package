@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fly-Work | Dolce & Gabbana Paket Listesi Dönüştürücü</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a1a1a;
+            --primary-dark: #000000;
+            --primary-light: #f5f5f5;
+            --text-main: #1e293b;
+            --text-sub: #64748b;
+            --success: #10b981;
+            --error: #ef4444;
+            --border: #e2e8f0;
+            --bg-gradient: linear-gradient(135deg, #fafafa 0%, #e8e8e8 100%);
+            --accent: #c9a227;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-gradient);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--text-main);
+            padding: 20px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 24px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            width: 100%;
+            max-width: 480px;
+            overflow: hidden;
+        }
+
+        .header { padding: 2rem 2rem 1rem; text-align: center; }
+
+        .logo-area {
+            width: 56px; height: 56px;
+            background: var(--primary-light);
+            color: var(--primary);
+            border-radius: 16px;
+            display: flex; align-items: center; justify-content: center;
+            margin: 0 auto 1rem;
+            border: 1px solid #ddd;
+        }
+
+        .logo-area svg { width: 32px; height: 32px; }
+
+        h1 { font-size: 1.5rem; font-weight: 700; margin-bottom: 0.5rem; }
+        p.subtitle { color: var(--text-sub); font-size: 0.95rem; line-height: 1.5; }
+        .content { padding: 0 2rem 2rem; }
+
+        .upload-zone {
+            border: 2px dashed var(--border);
+            border-radius: 16px;
+            padding: 2.5rem 1.5rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            background: #fafafa;
+            position: relative;
+            margin-bottom: 1.5rem;
+        }
+
+        .upload-zone * { pointer-events: none; }
+        .upload-zone:hover, .upload-zone.drag-over {
+            border-color: var(--primary);
+            background: var(--primary-light);
+        }
+
+        .upload-icon { color: #94a3b8; margin-bottom: 1rem; }
+        .upload-zone:hover .upload-icon { color: var(--primary); }
+        .upload-text { font-weight: 500; margin-bottom: 0.25rem; }
+        .upload-hint { font-size: 0.85rem; color: #94a3b8; }
+
+        .file-info {
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--primary-light);
+            border: 1px solid #ddd;
+            border-radius: 12px;
+            padding: 0.75rem 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .file-info.active { display: flex; }
+        .file-details { display: flex; align-items: center; overflow: hidden; }
+        .file-icon { margin-right: 0.75rem; color: var(--primary); }
+        .file-name {
+            font-size: 0.9rem; font-weight: 500; color: var(--primary-dark);
+            white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 250px;
+        }
+
+        .remove-file-btn {
+            background: none; border: none; color: var(--error); cursor: pointer;
+            padding: 6px; border-radius: 50%;
+        }
+
+        .btn-primary, .btn-secondary {
+            border: none; padding: 1rem; border-radius: 12px;
+            font-size: 1rem; font-weight: 600; cursor: pointer;
+            display: flex; justify-content: center; align-items: center; gap: 10px;
+        }
+
+        .btn-primary {
+            width: 100%;
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.25);
+        }
+
+        .btn-primary:hover:not(:disabled) { background: #333; }
+        .btn-primary:disabled { background: #cbd5e1; cursor: not-allowed; box-shadow: none; }
+
+        .status-box { margin-top: 1.5rem; font-size: 0.9rem; text-align: center; min-height: 24px; }
+
+        .error-message {
+            color: var(--error); background: #fef2f2; padding: 0.75rem;
+            border-radius: 8px; border: 1px solid #fecaca;
+            display: none; text-align: left; margin-bottom: 1rem;
+        }
+
+        .success-card {
+            display: none; background: #ecfdf5; border: 1px solid #a7f3d0;
+            border-radius: 16px; padding: 1.5rem; text-align: center;
+        }
+
+        .success-icon {
+            width: 48px; height: 48px; background: #10b981; color: white;
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            margin: 0 auto 1rem;
+        }
+
+        .success-actions { display: flex; flex-direction: column; gap: 10px; margin-top: 1.5rem; }
+
+        .download-btn {
+            display: inline-flex; align-items: center; justify-content: center;
+            background: #059669; color: white; text-decoration: none;
+            padding: 1rem; border-radius: 12px; font-weight: 600; gap: 8px;
+        }
+
+        .btn-secondary {
+            background: white; color: var(--text-main); border: 1px solid var(--border);
+        }
+
+        .spinner {
+            width: 20px; height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%; border-top-color: white;
+            animation: spin 1s ease-in-out infinite; display: none;
+        }
+
+        @keyframes spin { to { transform: rotate(360deg); } }
+        input[type="file"] { display: none; }
+    </style>
+</head>
+
+<body>
+    <div class="card">
+        <div class="header">
+            <div class="logo-area">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                </svg>
+            </div>
+            <h1>Dolce & Gabbana Paket Listesi</h1>
+            <p class="subtitle">PKL PDF yükleyin → PALET NO / REFERANS / ADET Excel çıktısı alın.</p>
+        </div>
+
+        <div class="content">
+            <form id="convertForm">
+                <div class="upload-zone" id="dropZone">
+                    <input type="file" id="fileInput" name="file" accept=".pdf">
+                    <div class="upload-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+                        </svg>
+                    </div>
+                    <div class="upload-text">Dosya Seçin veya Sürükleyin</div>
+                    <div class="upload-hint">Yalnızca PDF formatı</div>
+                </div>
+
+                <div id="fileInfoDisplay" class="file-info">
+                    <div class="file-details">
+                        <div class="file-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13" />
+                            </svg>
+                        </div>
+                        <span class="file-name" id="fileName">dosya_adi.pdf</span>
+                    </div>
+                    <button type="button" class="remove-file-btn" id="removeFileBtn" title="Dosyayı İptal Et">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+
+                <div id="errorMessage" class="error-message"></div>
+
+                <button type="submit" id="submitBtn" class="btn-primary">
+                    <span class="spinner" id="spinner"></span>
+                    <span id="btnText">Dönüştürmeyi Başlat</span>
+                </button>
+            </form>
+
+            <div id="successCard" class="success-card">
+                <div class="success-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                    </svg>
+                </div>
+                <h3 style="color: #065f46; margin-bottom: 0.5rem;">İşlem Tamamlandı!</h3>
+                <p style="color: #047857; font-size: 0.9rem;" id="successDetail">Dosyanız başarıyla işlendi.</p>
+                <div class="success-actions">
+                    <a href="#" id="downloadLink" class="download-btn" target="_blank">Sonucu İndir</a>
+                    <button type="button" id="newFileBtn" class="btn-secondary">Yeni Dosya Dönüştür</button>
+                </div>
+            </div>
+
+            <div class="status-box">
+                <small id="statusText" style="color: #64748b;"></small>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const form = document.getElementById('convertForm');
+        const fileInput = document.getElementById('fileInput');
+        const dropZone = document.getElementById('dropZone');
+        const fileInfoDisplay = document.getElementById('fileInfoDisplay');
+        const fileName = document.getElementById('fileName');
+        const removeFileBtn = document.getElementById('removeFileBtn');
+        const submitBtn = document.getElementById('submitBtn');
+        const btnText = document.getElementById('btnText');
+        const spinner = document.getElementById('spinner');
+        const errorMessage = document.getElementById('errorMessage');
+        const successCard = document.getElementById('successCard');
+        const downloadLink = document.getElementById('downloadLink');
+        const newFileBtn = document.getElementById('newFileBtn');
+        const statusText = document.getElementById('statusText');
+        const successDetail = document.getElementById('successDetail');
+
+        dropZone.addEventListener('click', () => fileInput.click());
+        dropZone.addEventListener('dragover', (e) => { e.preventDefault(); dropZone.classList.add('drag-over'); });
+        dropZone.addEventListener('dragleave', () => dropZone.classList.remove('drag-over'));
+        dropZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dropZone.classList.remove('drag-over');
+            if (e.dataTransfer.files.length) {
+                fileInput.files = e.dataTransfer.files;
+                handleFileSelect();
+            }
+        });
+        fileInput.addEventListener('change', handleFileSelect);
+
+        function handleFileSelect() {
+            if (!fileInput.files.length) return;
+            if (fileInput.files[0].type !== 'application/pdf' && !fileInput.files[0].name.toLowerCase().endsWith('.pdf')) {
+                showError('Lütfen sadece PDF dosyası yükleyin.');
+                clearFile();
+                return;
+            }
+            fileName.textContent = fileInput.files[0].name;
+            dropZone.style.display = 'none';
+            fileInfoDisplay.classList.add('active');
+            resetUI();
+        }
+
+        removeFileBtn.addEventListener('click', clearFile);
+        newFileBtn.addEventListener('click', () => {
+            clearFile();
+            successCard.style.display = 'none';
+            form.style.display = 'block';
+        });
+
+        function clearFile() {
+            fileInput.value = '';
+            fileInfoDisplay.classList.remove('active');
+            dropZone.style.display = 'block';
+            resetUI();
+        }
+
+        function resetUI() {
+            successCard.style.display = 'none';
+            errorMessage.style.display = 'none';
+            statusText.textContent = '';
+        }
+
+        function showError(msg) {
+            errorMessage.textContent = '❌ ' + msg;
+            errorMessage.style.display = 'block';
+        }
+
+        function setLoading(isLoading) {
+            submitBtn.disabled = isLoading;
+            spinner.style.display = isLoading ? 'block' : 'none';
+            btnText.textContent = isLoading ? 'İşleniyor...' : 'Dönüştürmeyi Başlat';
+            statusText.textContent = isLoading ? 'PDF metne çevriliyor ve Excel üretiliyor...' : '';
+        }
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            if (!fileInput.files.length) {
+                showError('Lütfen önce bir dosya seçin!');
+                return;
+            }
+
+            const formData = new FormData();
+            formData.append('file', fileInput.files[0]);
+            setLoading(true);
+            resetUI();
+
+            try {
+                const response = await fetch('/api/convert', { method: 'POST', body: formData });
+                const contentType = response.headers.get('content-type') || '';
+                if (!contentType.includes('application/json')) {
+                    throw new Error(`Sunucu hatası: ${response.status}`);
+                }
+
+                const data = await response.json();
+                if (response.ok && data.success) {
+                    form.style.display = 'none';
+                    successCard.style.display = 'block';
+                    successDetail.textContent = (data.row_count || data.data?.length || 0) + ' satır Excel dosyasına yazıldı.';
+                    downloadLink.href = data.xlsx_url || '#';
+                    downloadLink.setAttribute('download', data.file_name || 'sonuc.xlsx');
+                } else {
+                    throw new Error(data.error || 'Dönüştürme başarısız oldu.');
+                }
+            } catch (error) {
+                showError(error.message);
+            } finally {
+                setLoading(false);
+            }
+        });
+    </script>
+</body>
+
+</html>
