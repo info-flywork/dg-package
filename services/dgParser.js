@@ -24,9 +24,9 @@ function parsePackingList(text) {
     const palletRe = /^\s*Pallet:\s*((?:C|P)DEG\d+)\b/i;
     // Tek satır: Item: <kod> … Tot.Pz: <adet> …
     const itemInlineRe =
-        /^\s*Item:\s*(\S+)\s+.+?\s*Tot\.Pz:\s*(\d+)\s*(?:Batch:|$)/i;
+        /^\s*Item:\s*(\S+)\s+.+?\s*T(?:ot)?\.Pz:\s*(\d+)\s*(?:Batch:|$)/i;
     // Açıklama taşmış: Item: <kod> … Tot.Pz:   (adet sonraki satırda)
-    const itemSplitRe = /^\s*Item:\s*(\S+)\s+.*?\s*Tot\.Pz:\s*$/i;
+    const itemSplitRe = /^\s*Item:\s*(\S+)\s+.*?\s*T(?:ot)?\.Pz:\s*$/i;
     // Taşan satır: … <adet> Batch:
     const continuationRe = /(\d+)\s+Batch:/i;
 
