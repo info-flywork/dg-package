@@ -38,7 +38,16 @@ exports.convertPackingList = async (req, res) => {
 
         console.log('4. Metin parse ediliyor...');
         const pdfText = await fs.readFile(tempTxtPath, 'utf8');
-        const parsedJsonData = parsePackingList(pdfText);
+        let parsedJsonData = parsePackingList(pdfText);
+
+        // -layout çıktısı poppler sürümüne göre değişebiliyor (sütunlar ayrı
+        // satırlara bölünebiliyor). Sonuç boşsa içerik sırasını koruyan -raw ile dene.
+        if (parsedJsonData.length === 0) {
+            console.log('4b. -layout ile satır bulunamadı, pdftotext -raw deneniyor...');
+            await execPromise(`pdftotext -raw "${tempPdfPath}" "${tempTxtPath}"`);
+            const rawText = await fs.readFile(tempTxtPath, 'utf8');
+            parsedJsonData = parsePackingList(rawText);
+        }
 
         console.log(`5. Excel oluşturuluyor (${parsedJsonData.length} satır)...`);
         const formattedDataForExcel = parsedJsonData.map((item) => ({
